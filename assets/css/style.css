@@ -1,0 +1,896 @@
+/* =========================================
+   1. CSS Variables & Theme Setup
+   ========================================= */
+:root {
+    /* Colors - Light Theme (Default) */
+    --hue: 250;
+    /* Purple Base */
+    --first-color: hsl(var(--hue), 69%, 61%);
+    --first-color-alt: hsl(var(--hue), 57%, 53%);
+    --first-color-lighter: hsl(var(--hue), 92%, 85%);
+    --title-color: hsl(var(--hue), 8%, 15%);
+    --text-color: hsl(var(--hue), 8%, 45%);
+    --text-color-light: hsl(var(--hue), 8%, 65%);
+    --input-color: hsl(var(--hue), 70%, 96%);
+    --body-color: hsl(var(--hue), 60%, 99%);
+    --container-color: #FFF;
+    --scroll-bar-color: hsl(var(--hue), 12%, 90%);
+    --scroll-thumb-color: hsl(var(--hue), 12%, 80%);
+
+    /* Gradient */
+    --gradient-text: linear-gradient(90deg, var(--first-color), #c471ed, #f64f59);
+
+    /* Fonts */
+    --body-font: 'Inter', sans-serif;
+    --title-font: 'Poppins', sans-serif;
+
+    /* Font Sizes */
+    --big-font-size: 2.25rem;
+    --h1-font-size: 1.5rem;
+    --h2-font-size: 1.25rem;
+    --h3-font-size: 1rem;
+    --normal-font-size: .938rem;
+    --small-font-size: .813rem;
+    --smaller-font-size: .75rem;
+
+    /* Font Weights */
+    --font-medium: 500;
+    --font-semi-bold: 600;
+    --font-bold: 700;
+
+    /* Z-Index */
+    --z-tooltip: 10;
+    --z-fixed: 100;
+    --z-modal: 1000;
+}
+
+/* Dark Theme Variables */
+body.dark-theme {
+    --first-color: hsl(var(--hue), 69%, 61%);
+    /* Keep accent pop */
+    --title-color: hsl(var(--hue), 8%, 95%);
+    --text-color: hsl(var(--hue), 8%, 75%);
+    --body-color: hsl(var(--hue), 28%, 12%);
+    --container-color: hsl(var(--hue), 29%, 16%);
+    --input-color: hsl(var(--hue), 29%, 16%);
+    --scroll-bar-color: hsl(var(--hue), 12%, 48%);
+    --scroll-thumb-color: hsl(var(--hue), 12%, 36%);
+}
+
+/* Response Font Sizes */
+@media screen and (min-width: 968px) {
+    :root {
+        --big-font-size: 3.5rem;
+        --h1-font-size: 2.25rem;
+        --h2-font-size: 1.5rem;
+        --h3-font-size: 1.25rem;
+        --normal-font-size: 1rem;
+        --small-font-size: .875rem;
+        --smaller-font-size: .813rem;
+    }
+}
+
+/* =========================================
+   2. Base & Reset
+   ========================================= */
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--body-font);
+    font-size: var(--normal-font-size);
+    background-color: var(--body-color);
+    color: var(--text-color);
+    transition: background-color .4s, color .4s;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--title-color);
+    font-family: var(--title-font);
+    font-weight: var(--font-semi-bold);
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+/* =========================================
+   3. Reusable CSS Classes
+   ========================================= */
+.container {
+    max-width: 1024px;
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+}
+
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.section {
+    padding: 2rem 0 4rem;
+}
+
+.section-title {
+    font-size: var(--h1-font-size);
+    color: var(--title-color);
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 3px;
+    background: var(--first-color);
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px;
+}
+
+/* =========================================
+   4. Buttons
+   ========================================= */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    border-radius: 0.5rem;
+    font-weight: var(--font-medium);
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--first-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--first-color-alt);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid var(--first-color);
+    color: var(--first-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--first-color);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   5. Header & Nav
+   ========================================= */
+.header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-fixed);
+    background-color: var(--body-color);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color .4s;
+}
+
+.navbar {
+    height: 3.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--title-color);
+    font-weight: var(--font-bold);
+    font-size: var(--h2-font-size);
+    font-family: var(--title-font);
+}
+
+.logo .dot {
+    color: var(--first-color);
+    font-size: 1.5rem;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    /* Gap between menu and theme toggle */
+}
+
+.nav-list {
+    display: flex;
+    column-gap: 2rem;
+}
+
+.nav-link {
+    font-weight: var(--font-medium);
+    color: var(--title-color);
+    transition: .3s;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--first-color);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--first-color);
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--title-color);
+    transition: all 0.3s ease-in-out;
+}
+
+.theme-toggle {
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: var(--title-color);
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    color: var(--first-color);
+}
+
+/* Mobile Nav */
+@media screen and (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        bottom: -100%;
+        /* Hidden by default */
+        left: 0;
+        width: 100%;
+        background-color: var(--body-color);
+        padding: 2rem 1.5rem 4rem;
+        box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.1);
+        border-radius: 1.5rem 1.5rem 0 0;
+        transition: .3s;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        row-gap: 1.5rem;
+    }
+
+    .nav-menu.show {
+        bottom: 0;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .navbar {
+        justify-content: space-between;
+    }
+}
+
+/* =========================================
+   6. Hero Section
+   ========================================= */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 5rem;
+    gap: 2rem;
+}
+
+.hero-subtitle {
+    font-size: var(--h3-font-size);
+    color: var(--text-color);
+    font-weight: var(--font-bold);
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    font-size: var(--big-font-size);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.highlight {
+    color: var(--first-color);
+}
+
+.hero-description {
+    max-width: 600px;
+    margin-bottom: 2rem;
+    color: var(--text-color-light);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    font-size: 1.5rem;
+    color: var(--first-color);
+    transition: .3s;
+}
+
+.social-links a:hover {
+    color: var(--first-color-alt);
+    transform: translateY(-3px);
+}
+
+/* Hero Image */
+.hero-img-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.hero-img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--first-color);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Desktop Hero Alignment */
+@media screen and (min-width: 768px) {
+    .hero-content {
+        padding-top: 8rem;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        gap: 4rem;
+    }
+
+    .hero-text {
+        max-width: 500px;
+    }
+
+    .hero-buttons {
+        justify-content: flex-start;
+    }
+
+    .hero-img-wrapper {
+        margin-top: 0;
+    }
+
+    .hero-img {
+        width: 350px;
+        height: 350px;
+    }
+
+    .container {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* =========================================
+   7. About Section
+   ========================================= */
+.about-container {
+    display: grid;
+    gap: 2rem;
+}
+
+.about-description {
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.about-info {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.about-box {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    /* Soft shadow */
+    background-color: var(--container-color);
+    min-width: 100px;
+}
+
+.about-info-title {
+    display: block;
+    font-size: var(--h2-font-size);
+    font-weight: var(--font-bold);
+    color: var(--first-color);
+}
+
+.about-info-name {
+    font-size: var(--smaller-font-size);
+    color: var(--text-color);
+}
+
+.about-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+/* =========================================
+   8. Skills Section
+   ========================================= */
+.skills-container {
+    row-gap: 2rem;
+}
+
+.skills-content {
+    background-color: var(--container-color);
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    /* Glass-like effect */
+}
+
+.skills-title {
+    font-size: var(--h3-font-size);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: var(--first-color);
+}
+
+.skills-box {
+    display: flex;
+    justify-content: center;
+    column-gap: 2.5rem;
+}
+
+.skills-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 2rem;
+    /* Row Column */
+}
+
+.skills-data {
+    display: flex;
+    column-gap: 0.5rem;
+    align-items: flex-start;
+    /* Align icon with top of text */
+}
+
+.skills-data i {
+    font-size: 1.2rem;
+    color: var(--first-color);
+    margin-top: 0.2rem;
+}
+
+.skills-name {
+    font-size: var(--normal-font-size);
+    font-weight: var(--font-medium);
+    line-height: 18px;
+}
+
+.skills-level {
+    font-size: var(--smaller-font-size);
+    color: var(--text-color-light);
+}
+
+/* =========================================
+   9. Projects Section
+   ========================================= */
+.projects-container {
+    gap: 2rem;
+    justify-content: center;
+}
+
+.project-card {
+    background-color: var(--container-color);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.project-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    /* Ensures image covers area without distortion */
+    object-position: top;
+    /* Shows top of website screenshot */
+}
+
+/* Fallback/Placeholder style if needed (kept for 3rd project) */
+.project-img-placeholder {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.project-data {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    /* Pushes content down */
+}
+
+.project-title {
+    font-size: var(--h3-font-size);
+    margin-bottom: 0.5rem;
+}
+
+.project-description {
+    font-size: var(--small-font-size);
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    flex-grow: 1;
+    /* Ensures buttons align at bottom if desired, or just space */
+}
+
+.project-tags {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.project-tags span {
+    font-size: var(--smaller-font-size);
+    background-color: var(--input-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    color: var(--first-color);
+    font-weight: var(--font-medium);
+}
+
+.project-links {
+    margin-top: auto;
+    /* Pushes to bottom */
+}
+
+.btn-link {
+    font-size: var(--small-font-size);
+    color: var(--first-color);
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.25rem;
+    font-weight: var(--font-medium);
+    transition: 0.3s;
+}
+
+.btn-link:hover {
+    color: var(--first-color-alt);
+    column-gap: 0.5rem;
+}
+
+/* Responsive Breakpoints for Grid */
+@media screen and (min-width: 576px) {
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 cols */
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (min-width: 968px) {
+    .about-container {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: center;
+    }
+
+    .about-description {
+        text-align: left;
+    }
+
+    .about-info {
+        justify-content: flex-start;
+    }
+
+    .about-buttons {
+        justify-content: flex-start;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(3, 1fr);
+        /* 3 cols */
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .achievements-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .certifications-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================================
+   10. Experience Section
+   ========================================= */
+.experience-container {
+    display: flex;
+    justify-content: center;
+}
+
+.experience-content {
+    display: flex;
+    gap: 1rem;
+    max-width: 600px;
+}
+
+.experience-time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.experience-rounder {
+    width: 13px;
+    height: 13px;
+    background-color: var(--first-color);
+    border-radius: 50%;
+    display: block;
+}
+
+.experience-line {
+    display: block;
+    width: 2px;
+    height: 100%;
+    background-color: var(--first-color);
+    transform: translate(1px, -7px);
+}
+
+.experience-data {
+    padding-bottom: 2rem;
+}
+
+.experience-title {
+    font-size: var(--h3-font-size);
+    margin-bottom: 0.25rem;
+}
+
+.experience-company {
+    display: block;
+    color: var(--first-color);
+    font-size: var(--small-font-size);
+    margin-bottom: 0.75rem;
+    font-weight: var(--font-medium);
+}
+
+.experience-description {
+    font-size: var(--small-font-size);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   11. Achievements Section
+   ========================================= */
+.achievements-container {
+    gap: 2rem;
+}
+
+.achievement-card {
+    background-color: var(--container-color);
+    padding: 2rem 1.5rem;
+    border-radius: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    color: var(--first-color);
+    margin-bottom: 1rem;
+}
+
+.achievement-title {
+    font-size: var(--normal-font-size);
+    /* Slightly smaller than h3 */
+    margin-bottom: 0.5rem;
+}
+
+.achievement-desc {
+    font-size: var(--small-font-size);
+    color: var(--text-color-light);
+    line-height: 1.5;
+}
+
+/* =========================================
+   12. Certifications Section
+   ========================================= */
+.certifications-container {
+    gap: 1.5rem;
+}
+
+.certification-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--container-color);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    gap: 1rem;
+}
+
+.cert-icon {
+    font-size: 2rem;
+    color: var(--first-color);
+}
+
+.cert-title {
+    font-size: var(--normal-font-size);
+    margin-bottom: 0.25rem;
+}
+
+.cert-issuer {
+    font-size: var(--smaller-font-size);
+    color: var(--text-color-light);
+}
+
+/* =========================================
+   13. Contact Section
+   ========================================= */
+.contact-container {
+    row-gap: 3rem;
+}
+
+.contact-subtitle {
+    font-size: var(--h3-font-size);
+    margin-bottom: 0.5rem;
+}
+
+.contact-description {
+    font-size: var(--small-font-size);
+    color: var(--text-color-light);
+    margin-bottom: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+    /* Larger icon */
+    color: var(--first-color);
+}
+
+.contact-label {
+    font-size: var(--smaller-font-size);
+    color: var(--text-color-light);
+}
+
+.contact-text {
+    font-size: var(--small-font-size);
+    color: var(--text-color);
+    font-weight: var(--font-medium);
+}
+
+.contact-inputs {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-content {
+    background-color: var(--input-color);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem 0.25rem;
+}
+
+.contact-label {
+    font-size: var(--smaller-font-size);
+    color: var(--title-color);
+}
+
+.contact-input {
+    width: 100%;
+    background-color: var(--input-color);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: var(--normal-font-size);
+    border: none;
+    outline: none;
+    padding: 0.25rem 0.5rem 0.5rem 0;
+}
+
+@media screen and (min-width: 576px) {
+    .contact-inputs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (min-width: 968px) {
+    .contact-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4rem;
+    }
+}
